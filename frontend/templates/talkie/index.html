@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tok | Local Talkie-Walkie</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20260221-9" />
+  <script>
+    window.__TOK_RTC_CONFIG = {{ rtc_config_json|safe }};
+  </script>
+</head>
+<body data-default-room="{{ default_room }}">
+  <main class="app-shell">
+    <section class="hero-panel">
+      <h1>Tok</h1>
+      <p>Local push-to-talk voice over your Wi-Fi network.</p>
+    </section>
+
+    <section class="status-grid" aria-live="polite">
+      <article class="status-card">
+        <span class="status-label">Connection</span>
+        <strong id="connection-state">Connecting…</strong>
+      </article>
+      <article class="status-card">
+        <span class="status-label">Current Speaker</span>
+        <strong id="speaker-name">None</strong>
+      </article>
+      <article class="status-card">
+        <span class="status-label">Talk State</span>
+        <strong id="talk-state">Idle</strong>
+      </article>
+      <article class="status-card">
+        <span class="status-label">Mic</span>
+        <strong id="mic-state">Off</strong>
+      </article>
+      <article class="status-card">
+        <span class="status-label">Output</span>
+        <strong id="output-state">Locked</strong>
+      </article>
+    </section>
+
+    <section class="push-section">
+      <button id="ptt-button" class="ptt-button" type="button" aria-label="Push to talk">
+        Hold To Talk
+      </button>
+      <p class="ptt-hint">Press and hold. Audio is captured only while held and while lock is granted.</p>
+      {% if turn_enabled %}
+      <p class="ptt-hint">TURN relay enabled for reliable audio on restricted Wi-Fi networks.</p>
+      {% endif %}
+    </section>
+
+    <section class="audio-unlock-panel" id="audio-unlock-panel">
+      <p id="audio-unlock-text">Tap once to enable speaker output on this device.</p>
+      <button id="audio-unlock-button" type="button" class="audio-unlock-button">
+        Enable Listening
+      </button>
+    </section>
+
+    <section class="meta-panel">
+      <div>
+        <span class="meta-label">Your Session</span>
+        <strong id="session-id">-</strong>
+      </div>
+      <div>
+        <span class="meta-label">Room</span>
+        <strong id="room-name">-</strong>
+      </div>
+      <div>
+        <span class="meta-label">Participants</span>
+        <strong id="participant-count">0</strong>
+      </div>
+    </section>
+
+    <section class="participants-panel">
+      <h2>Connected Users</h2>
+      <ul id="participant-list" class="participant-list"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="{% static 'js/app.js' %}?v=20260221-9"></script>
+</body>
+</html>

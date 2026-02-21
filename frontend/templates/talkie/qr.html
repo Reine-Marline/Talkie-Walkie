@@ -1,0 +1,19 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tok QR Join</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}?v=20260221-9" />
+</head>
+<body>
+  <main class="qr-shell">
+    <h1>Tok QR Join</h1>
+    <p>Connect phone(s) to this Wi-Fi and scan the code.</p>
+    <img class="qr-image" src="{{ qr_data_uri }}" alt="Tok Join QR code" />
+    <a class="join-url" href="{{ join_url }}">{{ join_url }}</a>
+    <p class="qr-note">No account is required. Each client is identified by a unique session ID.</p>
+  </main>
+</body>
+</html>

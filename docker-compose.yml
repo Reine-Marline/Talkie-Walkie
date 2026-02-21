@@ -1,0 +1,51 @@
+services:
+  tok:
+    build: .
+    container_name: tok-app
+    environment:
+      DEBUG: "False"
+      ALLOWED_HOSTS: "*"
+      PORT: "8000"
+      TOK_PORT: "8000"
+      TOK_ENABLE_TURN: "True"
+      TOK_TURN_USERNAME: "tok"
+      TOK_TURN_PASSWORD: "tokpass"
+      TOK_STUN_URL: "stun:${TOK_LOCAL_IP:-127.0.0.1}:3478"
+      TOK_TURN_URL: "turn:${TOK_LOCAL_IP:-127.0.0.1}:3478?transport=udp,turn:${TOK_LOCAL_IP:-127.0.0.1}:3478?transport=tcp"
+      REDIS_URL: "redis://redis:6379/0"
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+      - coturn
+
+  redis:
+    image: redis:7-alpine
+    container_name: tok-redis
+    ports:
+      - "6379:6379"
+
+  coturn:
+    image: coturn/coturn:latest
+    container_name: tok-turn
+    command:
+      - -n
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --fingerprint
+      - --realm=tok.local
+      - --lt-cred-mech
+      - --user
+      - tok:tokpass
+      - --external-ip=${TOK_LOCAL_IP:-127.0.0.1}
+      - --listening-port
+      - "3478"
+      - --min-port
+      - "49160"
+      - --max-port
+      - "49200"
+    ports:
+      - "3478:3478"
+      - "3478:3478/udp"
+      - "49160-49200:49160-49200/udp"
